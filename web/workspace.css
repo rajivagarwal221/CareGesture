@@ -181,3 +181,23 @@
  :root .middle .viewer:not(:fullscreen) .tools{gap:1px;padding:3px;top:8px}
  :root .middle .viewer:not(:fullscreen) .tools button{height:34px;width:36px}
 }
+
+/* Clinical studio */
+:root:not([data-theme=Dark]){--trace:#0e9da6;--glass:rgb(255 255 255/.86);--glass-blur:blur(20px);--success:#15966c;--attention:#d94f54}
+:root:not([data-theme=Dark]) .grid :is(.viewer,.middle .library){background:#f7f7f7}
+:root:not([data-theme=Dark]) header nav:before{background:#007bff}
+:root:not([data-theme=Dark]) .grid .middle .viewer :is(.tools,.motion,.poses,.selection,.scrub){background:var(--glass);box-shadow:inset 0 1px 1px white,0 5px 20px #1a3d620a;backdrop-filter:var(--glass-blur)}
+:root .viewer.solo:before{opacity:.28;transition:opacity 240ms}
+:root .viewer .cinema{display:flex;gap:4px;position:absolute;top:10px;left:50%;transform:translateX(-50%);padding:4px;border-radius:18px;z-index:6;background:var(--glass);backdrop-filter:var(--glass-blur)}
+.cinema button{padding:8px;font-size:13px;color:var(--tone);min-height:38px}
+.circulation,.hotkeys{padding:12px;border:1px solid var(--edge);border-radius:16px;margin:10px 0;color:var(--ink)}
+.circulation label{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px}
+.circulation input[type=range]{width:55%}
+.hotkeys summary{cursor:pointer}
+@media(max-width:760px){
+ :root .viewer .cinema{top:auto;bottom:8px;width:max-content;max-width:98%;flex-wrap:wrap}
+ :root .viewer.present .poses{visibility:hidden}
+ :root .viewer .tools[data-open=true]:before{content:"";grid-column:1/-1;justify-self:center;width:42px;height:4px;border-radius:9px;background:var(--muted)}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){:root .viewer :is(.tools,.motion,.poses,.selection,.scrub,.cinema){--glass:var(--paper);--glass-blur:none}}
+:root[data-slow] .viewer,:root[data-opaque=true] .viewer{--glass-blur:none;--glass:var(--paper)}

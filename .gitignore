@@ -1,17 +1,22 @@
+# Private research data and local configuration
 *.sqlite*
 *.db
 .env*
 *.pem
 *.key
+/data/*
+!/data/README.md
+evaluation.json
+
+# Dependencies, caches and generated bundles
 __pycache__/
 .venv/
 node_modules/
-review/
-desktop.png
-mobile.png
-evaluation.json
 web/*.js
 web/wasm/
 web/hand_landmarker.task
 *.part
-CareGesture-Frontend-Prompt*
+
+# Local review evidence and original design captures
+/review/
+/docs/design/screenshots/

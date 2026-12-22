@@ -1,18 +1,58 @@
 # CareGesture Micro
 
-Run `python server.py` from this folder and open http://127.0.0.1:8765/. The compiled frontend is included. On a different PC install Python dependencies with `python -m pip install -r requirements.txt`. For frontend changes run `npm install` and `npm run build`.
+AI-assisted communication research prototype with an interactive Three.js anatomy viewer.
 
-The server is intended for one local research station. Use pseudonymous test identifiers. SQLite stores request history in care.sqlite. Calibration samples stay in browser local storage per identifier. The browser processes camera images and sends hand landmarks to the local server. Stop the camera when finished. This prototype is unsuitable for emergencies, real patient records or clinical decisions.
+## Run locally (Windows)
 
-## Trial
+1. Install Python dependencies: `python -m pip install -r requirements.txt`.
+2. Double-click **Start CareGesture.cmd**, or run `python launch.py`.
+3. For server-only operation, run `python server.py` and open the URL printed by the terminal.
 
-1. Select a profile using the pencil. Use the five manual buttons with the camera off to test request logging. Repeats of the same kind merge for 30 seconds. A discomfort request can be annotated by choosing a model, optionally selecting a mesh and confirming the reported location.
-2. Start the camera. The MediaPipe model loads from Google's model storage on demand unless you place a compatible `hand_landmarker.task` under web/. WASM is included. Google Fonts uses local fallback fonts offline.
-3. Open Calibration and rest one hand in frame for 20 seconds. Choose a movement and action, then record 3–5 one-second examples for every movement you intend to use. Validate the match before leaving Calibration. Automatic submissions are paused there. During use, sustained movements are easier to match than short taps. The displayed confidence is a relative nearest-template score, not a clinically validated probability.
-4. Analysis shows the index finger trace in normalized coordinates, the spectrum for all fingertips and band power when sampling supports it. Results are experimental. Provide an optional evaluation.json array at the project root with fields model, accuracy, precision, recall, macroF1, missedRequests, falseAlertsPerHour and matrix (array of rows). No trained evaluation models ship with this application.
-5. Place GLBs in the root or 3D models folder and refresh. Match names to PNG previews in the root. Drag to rotate, scroll to zoom, right-drag to pan. View directions are relative to the export. Review anatomical orientation and model licensing before distribution.
+The compiled frontend is included in the local workspace. To rebuild from source, install Node dependencies with `npm install`, then run `npm run build`.
 
-## Verification
+## Project layout
 
-`python test_local.py` runs isolated API and synthetic landmark checks. `python verify.py` exercises the UI with a local Playwright Chromium installation and in-memory request database. `python verify.py models` regenerates thumbnails from GLBs using the bundled viewer test module. Install Playwright and Chromium for browser checks.
+| Folder | Contents |
+|---|---|
+| `src/` | React interface, Three.js viewer, camera, motion and browser recognition integration |
+| `backend/` | FastAPI server, recognition pipeline and local launch logic |
+| `web/` | Served HTML, CSS, thumbnails, generated JavaScript and MediaPipe WASM |
+| `3D models/` | Original 10 anatomical GLBs, unchanged |
+| `data/` | Private SQLite data, excluded from version control |
+| `tests/` | Isolated recognition, UI, motion, performance and deployment verification |
+| `scripts/` | Cloudflare Pages packaging and design-deck generation |
+| `docs/` | Model sources, licensing notes, design prompts and original screenshots |
+| `review/` | Previous screenshots, comparisons, recording, QA logs and generated deployment assets (local only) |
 
+The root contains the Windows launcher, Python entry points, build configuration and dependency manifests. Run commands from the project root.
+
+## Use the prototype
+
+- Select a pseudonymous profile. Manual requests work without a camera. Duplicate requests merge within 30 seconds. A discomfort request can be annotated by selecting a model or structure and confirming the reported location.
+- Start the webcam when needed. MediaPipe loads its task model on demand, or reads a compatible local `web/hand_landmarker.task`. Camera images stay in the browser and landmarks are sent to the local server.
+- In Calibration, record 20 seconds of rest and 3–5 one-second examples per selected gesture. Automatic submission is paused during setup.
+- Analysis uses normalized movement coordinates. The displayed confidence is a relative match score. Optional evaluation results can be supplied in `evaluation.json` at the root.
+- Put additional licensed GLBs in `3D models/` and matching WebP thumbnails in `web/thumbs/`. Review anatomical orientation, mesh names and rights before redistribution.
+
+CareGesture Micro is a research prototype and is unsuitable for emergencies or clinical diagnosis. Use test identifiers and avoid real patient data.
+
+## Verification and deployment
+
+Install Playwright and Chromium for browser checks.
+
+| Command | Purpose |
+|---|---|
+| `python -m tests.test_local` | API and synthetic landmark tests |
+| `python -m tests.verify` | Browser request workflow |
+| `python -m tests.verify motion` | Motion and picking checks |
+| `python -m tests.studio_check poses` | Camera framing |
+| `python -m tests.showcase_check` | Anatomy, mobile, and presentation controls |
+| `python -m tests.render_check` | Rendering performance |
+| `python -m tests.render_check economy` | Economy rendering performance |
+| `python -m scripts.pages_build` | Create allowlisted Pages files in `review/public/` |
+| `python -m tests.pages_check` | Verify staged public assets and browser recognition |
+| `python -m scripts.export_deck` | Regenerate the design prompt deck |
+
+Production: https://caregesture-micro.pages.dev/
+
+See [model sources and licensing](docs/MODEL-SOURCES.md) for anatomical limitations and missing assets.
