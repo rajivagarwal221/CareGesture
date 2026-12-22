@@ -1,0 +1,17 @@
+*.sqlite*
+*.db
+.env*
+*.pem
+*.key
+__pycache__/
+.venv/
+node_modules/
+review/
+desktop.png
+mobile.png
+evaluation.json
+web/*.js
+web/wasm/
+web/hand_landmarker.task
+*.part
+CareGesture-Frontend-Prompt*
